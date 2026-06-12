@@ -208,13 +208,17 @@ impl CodePageTable {
     }
 
     pub fn dbcs_lookup(&self, offset: u16, trail: u8) -> u16 {
-        match &self.dbcs_data {
-            Some(data) => {
-                let idx = offset as usize + trail as usize;
-                *data.get(idx).unwrap_or(&self.uni_default_char)
+        let table = self
+            .dbcs_data
+            .as_ref()
+            .or(self.dbcs_lead_offsets.as_ref());
+        if let Some(table) = table {
+            let idx = offset as usize + trail as usize;
+            if idx < table.len() {
+                return table[idx];
             }
-            None => self.uni_default_char,
         }
+        self.uni_default_char
     }
 
     pub fn has_glyphs(&self) -> bool {
