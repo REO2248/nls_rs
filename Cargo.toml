@@ -1,0 +1,27 @@
+[workspace]
+members = ["."]
+resolver = "2"
+
+[package]
+name = "nls_rs"
+version = "0.2.0"
+edition = "2024"
+description = "Portable Windows NLS / character encoding from .nls tables"
+readme = "README.md"
+rust-version = "1.96"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lib]
+crate-type = ["lib"]
+
+[dependencies]
+thiserror = "2"
+
+[features]
+default = ["fs"]
+fs = []
+
+[dev-dependencies]
+nls_rs_old = { path = "../nls_rs_old", package = "nls_rs" }
